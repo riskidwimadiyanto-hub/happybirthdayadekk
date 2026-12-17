@@ -7,27 +7,22 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
   body{background:linear-gradient(135deg,#ff9a9e,#fecfef,#a18cd1);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}
-  .card{background:rgba(255,255,255,.95);max-width:420px;width:100%;border-radius:25px;padding:30px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.2);position:relative;z-index:2}
+  .card{background:rgba(255,255,255,.95);max-width:420px;width:100%;border-radius:25px;padding:30px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.2);position:relative;z-index:10}
   .emoji{font-size:55px;animation:bounce 1.2s infinite}
   @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
   h1{font-size:28px;color:#ff4d6d;margin:10px 0}
   h2{font-size:18px;color:#555;margin-bottom:15px}
   p{color:#666;line-height:1.6;font-size:15px}
-  .btn{background:#ff4d6d;color:#fff;border:none;padding:13px 20px;border-radius:50px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:18px;width:100%}
-  .btn2{background:#7c5cbf;color:#fff;border:none;padding:12px 20px;border-radius:50px;font-size:15px;cursor:pointer;margin-top:10px;width:100%}
+  .btn{background:#ff4d6d;color:#fff;border:none;padding:15px 20px;border-radius:50px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:18px;width:100%;position:relative;z-index:20}
+  .btn2{background:#7c5cbf;color:#fff;border:none;padding:12px 20px;border-radius:50px;font-size:15px;cursor:pointer;margin-top:10px;width:100%;position:relative;z-index:20}
   .hidden{display:none}
   .letter{text-align:left;background:#fff5f7;padding:16px;border-radius:15px;margin-top:15px;color:#444;line-height:1.7;font-size:14.5px}
-  .heart{position:fixed;font-size:22px;animation:fall linear infinite;z-index:1;opacity:.8}
+  .heart{position:fixed;font-size:22px;animation:fall linear infinite;z-index:1;opacity:.8;pointer-events:none}
   @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
   .cake{font-size:70px;margin:10px 0}
 </style>
 </head>
 <body>
-
-<audio id="music" loop>
-  <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_2c8c7b3a2d.mp3?filename=happy-birthday-3344.mp3" type="audio/mpeg">
-</audio>
-
 <div class="card" id="page1">
   <div class="emoji">🎁</div>
   <h1>Hai Adek! 💖</h1>
@@ -36,7 +31,6 @@
   <button class="btn" onclick="buka()">🎂 Buka Hadiahnya</button>
   <p style="font-size:12px;margin-top:12px">Pake suara ya, ada musiknya 🎵</p>
 </div>
-
 <div class="card hidden" id="page2">
   <div class="cake">🎂</div>
   <h1>Happy Birthday Adek! 🎉</h1>
@@ -48,21 +42,38 @@
     Jangan pernah ngerasa sendiri ya, abang / kakak selalu ada buat adek. Kalo sedih cerita aja, kalo seneng bagi-bagi ya 😆<br><br>
     Pokoknya <b>Happy Birthday!</b> Tetep jadi adek yang ceria dan baik hati yaa ❤️
   </div>
-  <button class="btn2" onclick="playMusic()">🎵 Putar Musik Lagi</button>
+  <button class="btn2" onclick="playSong()">🎵 Putar Musik Lagi</button>
   <button class="btn" onclick="confetti()">🎉 Tiup Lilin & Rayakan!</button>
   <p style="font-size:13px;margin-top:12px">Dari yang paling sayang sama adek 💌</p>
 </div>
-
 <script>
+let audioCtx=null;
+function playSong(){
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    audioCtx.resume();
+    // Melodi Happy Birthday - C C D C F E ...
+    let notes=[261.63,261.63,293.66,261.63,349.23,329.63,261.63,261.63,293.66,261.63,392.00,349.23,261.63,261.63,523.25,440.00,349.23,329.63,293.66,466.16,466.16,440.00,349.23,392.00,349.23];
+    let times=[0.75,0.25,1,1,1,2,0.75,0.25,1,1,1,2,0.75,0.25,1,1,1,1,1,0.75,0.25,1,1,1,2];
+    let t=audioCtx.currentTime+0.1;
+    for(let i=0;i<notes.length;i++){
+      let o=audioCtx.createOscillator();
+      let g=audioCtx.createGain();
+      o.type='sine'; o.frequency.value=notes[i];
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.25,t+0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+times[i]);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t+times[i]+0.05);
+      t+=times[i]*0.55;
+    }
+  }catch(e){}
+}
 function buka(){
   document.getElementById('page1').classList.add('hidden');
   document.getElementById('page2').classList.remove('hidden');
-  playMusic();
+  playSong();
   confetti();
-}
-function playMusic(){
-  var m=document.getElementById('music');
-  m.play().catch(()=>{});
 }
 function confetti(){
   for(let i=0;i<50;i++){
@@ -78,14 +89,13 @@ function confetti(){
 }
 setInterval(()=>{
   let s=document.createElement('div');
-  s.className='heart';
-  s.innerHTML='💖';
+  s.className='heart'; s.innerHTML='💖';
   s.style.left=Math.random()*100+'vw';
   s.style.top='-20px';
   s.style.animationDuration=(4+Math.random()*3)+'s';
   document.body.appendChild(s);
   setTimeout(()=>s.remove(),7000);
-},800);
+},1000);
 </script>
 </body>
 </html>
