@@ -19,7 +19,7 @@ p{font-family:'Segoe UI',sans-serif;font-size:14px;line-height:1.7;opacity:.9}
 #loading{position:fixed;inset:0;background:#2b0a1a;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100}
 #loading .f{font-size:50px;animation:spin 2s infinite}
 @keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
-.card{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);border-radius:25px;padding:30px 20px;max-width:360px;margin:20px auto;text-align:center;position:relative;z-index:5}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:25px;padding:30px 20px;max-width:360px;margin:20px auto;text-align:center;position:relative;z-index:5}
 .dots{display:flex;gap:10px;justify-content:center;margin:15px 0}
 .dot{width:12px;height:12px;border-radius:50%;border:1px solid #ff8fab}
 .dot.on{background:#ff8fab}
@@ -34,7 +34,7 @@ p{font-family:'Segoe UI',sans-serif;font-size:14px;line-height:1.7;opacity:.9}
 .msgBox{background:#f9ecef;color:#5a2a3a;border-radius:15px;padding:15px;margin:15px auto;max-width:360px;font-family:'Segoe UI',sans-serif;font-size:14px;line-height:1.6;min-height:60px}
 .letter{background:#fdf6ee;color:#4a2c2c;border-radius:10px;padding:25px;max-width:380px;margin:20px auto;text-align:left;line-height:1.8;font-size:14px;position:relative;z-index:5}
 .polaroid{background:#fff;color:#333;padding:10px 10px 35px;border-radius:3px;max-width:280px;margin:20px auto;transform:rotate(-2deg);box-shadow:0 10px 25px rgba(0,0,0,.4);position:relative;z-index:5}
-.polaroid img{width:100%;height:200px;object-fit:cover}
+.polaroid img{width:100%;height:200px;object-fit:cover;display:block}
 .polaroid p{font-family:Georgia,serif;font-style:italic;text-align:center;margin-top:8px}
 .timeline{max-width:360px;margin:0 auto;padding:10px 20px;border-left:2px solid rgba(255,255,255,.2);text-align:left}
 .timeline div{margin-bottom:25px;padding-left:10px}
@@ -49,9 +49,7 @@ p{font-family:'Segoe UI',sans-serif;font-size:14px;line-height:1.7;opacity:.9}
 </style>
 </head>
 <body>
-
 <div id="loading"><div class="f">🌸</div><p style="margin-top:15px">Menyiapkan sesuatu yang spesial buat kamu...</p></div>
-
 <div id="lockPage" class="center hidden">
 <div style="font-size:40px">🌸</div>
 <div class="card">
@@ -63,14 +61,12 @@ p{font-family:'Segoe UI',sans-serif;font-size:14px;line-height:1.7;opacity:.9}
 <p style="font-size:11px;margin-top:15px">Hint: tanggal jadian kita 💖</p>
 </div>
 </div>
-
 <div id="giftPage" class="hidden">
 <p>✨ Ketuk kotak kadonya untuk membuka 🎁</p>
 <div class="gift" onclick="openGift()">🎁</div>
 <p>Buat Adek, dengan sayang 💖</p>
 </div>
 <div id="opening" class="center hidden"><div style="font-size:80px">🎁</div><p>✨ Lagi ngebuka kadonya... ✨</p></div>
-
 <div id="main" class="hidden">
 <div class="center">
 <p class="small">🌸 Hari Spesial Kamu 🌸</p>
@@ -78,7 +74,6 @@ p{font-family:'Segoe UI',sans-serif;font-size:14px;line-height:1.7;opacity:.9}
 <p style="margin-top:15px;letter-spacing:2px">✦ HARI PALING SPESIAL ✦</p>
 <p style="margin-top:20px">Scroll ke bawah yaa 👇</p>
 </div>
-
 <div class="center">
 <p class="small">— Hadiah Pertamaku —</p>
 <h2>Sebuket Bunga Digital</h2>
@@ -94,76 +89,69 @@ p{font-family:'Segoe UI',sans-serif;font-size:14px;line-height:1.7;opacity:.9}
 </div>
 <div class="msgBox" id="flowerMsg">Sentuh tiap bunga untuk liat pesannya 🌸</div>
 </div>
-
 <div class="center">
 <p class="small">— Dari Hatiku —</p>
 <h2>Surat Buat Kamu</h2>
 <div class="letter">
-<b>Hai adekku tersayang 💖</b><br><br>
-Hari ini hari spesial banget! Semoga adek sehat selalu, makin cantik, makin pinter, dan semua doanya dikabulin 🙏<br><br>
-Jangan ngerasa sendiri ya, abang selalu ada buat adek ❤️<br><br>
-Makasih udah jadi adek yang paling baik, paling ceria, paling bikin abang bangga. Tawa adek itu lagu paling indah yang pernah abang denger. Cara adek liat dunia, dengan tulus dan baik hati, bikin abang pengen jadi orang yang lebih baik setiap hari.<br><br>
-Di ulang tahun adek ini, abang doain semua mimpi adek tercapai, semua doa adek dijawab, dan bahagianya dilipat gandakan sepuluh kali lipat. Adek pantas dapet semua hal indah di dunia ini.<br><br>
-<i>P.S — Abang bakal selalu ada buat adek, hari ini, besok, dan selamanya 💖</i><br><br>
-<div style="text-align:right"><i>Dengan semua sayangku,</i><br><b>Abang</b> 💖</div>
+<b>Happy birthday adekkk 🤍</b><br><br>
+Akhirnya hari yang mas tunggu' datang jugaa, hbd buat adekk yaa udah 18thn nih yaa adekk semoga diumur yang bertambah ini semoga adek sehat terus yaa, makin cantik walaupun udah cantik banget sih ini yaa buat mas, terus semoga keinginan adek yg blm terwujud bakal cepat terwujud yaa.<br><br>
+Makasih yaa adek udah stay sama mas terus sampe dihari ultah adekk, mas senang banget bisa kenal adek dan jalin hubungan sama adek mas bersyukur banget, semoga dihari ultah yang pertama sama mas ini semoga sampe ultah' kedepannya yaa adek, mas sayang banget sama adek.<br><br>
+Makasih ya udah selalu ada buat mas, dari 1 mei 2026 sampe sekarang, udah sabar banget ngadepin mas yang kadang nyebelin, kadang cuek, kadang ga peka, tapi adek tetep stay, mas bersyukur banget.<br><br>
+Mas tau mas masih banyak kurangnya, tapi mas pengen berubah bareng-bareng sama adek, jangan bawa emosi atau ego ya, biar hubungan kita bisa ayem dan makin seru. Mas ga janji bisa jadi yang paling sempurna, tapi mas bakal usahain terus buat jadi yang terbaik buat adek, pokoknya mas bakal selalu ada.<br><br>
+Kalo adek capek cerita aja ke mas, kalo adek sedih mas disini, kalo adek seneng mas ikut seneng banget. Pokoknya hari ini adek harus happy banget ya, jangan mikirin yang berat-berat dulu, nikmatin aja hari adek, hari ini harinya adek. Nanti kalo ada waktu kita rayain bareng ya.<br><br>
+Sekali lagi happy birthday adek, sehat-sehat terus ya jangan sakit-sakit, mas sayang banget sama adek 🤍<br><br>
+<div style="text-align:right"><i>Dengan semua sayangku,</i><br><b>Mas</b> 🤍</div>
 </div>
 </div>
-
 <div class="center">
 <p class="small">— Kumpulan Kenangan —</p>
 <h2>Foto Kenangan Kita</h2>
 <p>Setiap foto nyimpen cerita yang indah</p>
-<div class="polaroid"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600"><p>Sunset pertama kita bareng</p></div>
-<div class="polaroid" style="transform:rotate(2deg)"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"><p>Cafe favorit kita di sudut kota</p></div>
-<div class="polaroid"><img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=600"><p>Pertama kali ke pantai, cuma kita berdua</p></div>
+<div class="polaroid"><img src="https://picsum.photos/seed/sunset1/600/400"><p>Sunset pertama kita bareng</p></div>
+<div class="polaroid" style="transform:rotate(2deg)"><img src="https://picsum.photos/seed/cafe2/600/400"><p>Cafe favorit kita di sudut kota</p></div>
+<div class="polaroid"><img src="https://picsum.photos/seed/pantai3/600/400"><p>Pertama kali ke pantai, cuma kita berdua</p></div>
 </div>
-
 <div class="center">
 <p class="small">— Perjalanan Kita —</p>
 <h2>Kenangan Yang Kita Tulis Bareng</h2>
 <div class="timeline">
-<div><p class="small">Awal Mula</p><b>Pertama Kali Kita Ketemu</b><p>Hari dimana dunia rasanya muter sedikit lebih cepet dan semuanya terasa beda dari sebelumnya</p></div>
-<div><p class="small">Momen Ajaib</p><b>Obrolan Pertama Kita</b><p>Kata-kata pertama, tawa pertama — awal dari ribuan cerita yang bakal kita tulis bareng</p></div>
-<div><p class="small">Kenangan Indah</p><b>Jalan Pertama Kita</b><p>Petualangan kecil yang rasanya kayak pergi ke tempat paling indah di bumi, cuma karena kamu ada di sana</p></div>
-<div><p class="small">Hari Ini</p><b>Ulang Tahun Adek Yang Spesial</b><p>Ngrayain kamu, perjalanan kamu, dan semua kebahagiaan yang udah kamu bawa ke hidup abang</p></div>
+<div><p class="small">1 Mei 2026</p><b>Pertama Kali Kita Jadian</b><p>Hari dimana mas paling bersyukur bisa kenal adek dan jalin hubungan sama adek</p></div>
+<div><p class="small">Sampai Sekarang</p><b>Adek Selalu Stay Sama Mas</b><p>Udah sabar banget ngadepin mas yang kadang nyebelin, kadang cuek, kadang ga peka, tapi adek tetep stay</p></div>
+<div><p class="small">Ke Depannya</p><b>Berubah Bareng-Bareng</b><p>Nggak bawa emosi atau ego, biar hubungan kita bisa ayem dan makin seru</p></div>
+<div><p class="small">Hari Ini</p><b>Ultah Pertama Adek Sama Mas</b><p>Semoga sampe ultah-ultah kedepannya yaa adek, mas bakal selalu ada</p></div>
 </div>
 </div>
-
 <div class="center">
 <p class="small">— Lagu Kita —</p>
 <h2>Playlist Spesial</h2>
-<p>Lagu yang selalu ngingetin abang sama adek</p>
+<p>Lagu yang selalu ngingetin mas sama adek</p>
 <div class="song active" onclick="playSong(0)"><span><b>Shape Of My Heart</b><br><small>Backstreet Boys</small></span><span>🎵</span></div>
 <div class="song" onclick="playSong(1)"><span><b>Angel Baby</b><br><small>Troye Sivan</small></span><span>🎵</span></div>
 <div class="song" onclick="playSong(2)"><span><b>My Love</b><br><small>Westlife</small></span><span>🎵</span></div>
 <button class="btn" onclick="playMelody()">▶️ Putar Musik Happy Birthday</button>
 </div>
-
 <div class="center">
 <p class="small">— Dari Hatiku Untukmu —</p>
-<h2>Alasan Abang Bersyukur Kenal Adek</h2>
+<h2>Alasan Mas Bersyukur Kenal Adek</h2>
 <p>Kocok toplesnya dan ambil satu catatan 🫙</p>
 <div class="jar" onclick="shakeJar()">🫙</div>
 <button class="btn" onclick="shakeJar()">🫙 Kocok Toplesnya</button>
 <div class="msgBox" id="jarMsg">Klik toplesnya untuk dapet pesan 💌</div>
 </div>
-
 <div class="center" style="padding-bottom:100px">
 <p class="small">🌸 Dengan sepenuh hatiku 🌸</p>
 <h1>Semoga hidupmu<br><i>selalu dipenuhi</i><br>bunga-bunga</h1>
-<p style="margin-top:20px">Happy birthday, Adek. Semoga hari-hari adek selalu dipenuhi cinta, kebahagiaan, dan semua hal indah yang adek pantas dapetin. Abang bersyukur setiap hari bisa kenal adek.</p>
-<p style="margin-top:15px">— Dengan cinta yang nggak pernah habis 💖 —</p>
+<p style="margin-top:20px">Sekali lagi happy birthday adek, sehat-sehat terus ya jangan sakit-sakit, mas sayang banget sama adek 🤍 Hari ini harinya adek, harus happy banget yaa.</p>
+<p style="margin-top:15px">— Mas yang sayang banget sama adek 🤍 —</p>
 <button class="btn" onclick="showCake()">🎂 Lihat Kejutan Terakhir</button>
 </div>
 </div>
-
-<div id="cakePopup" class="popup hidden"><div><div style="font-size:60px">🎂</div><h2>Happy Birthday!</h2><p>Adek yang paling spesial 🌸</p><br><button class="btn" onclick="document.getElementById('cakePopup').classList.add('hidden')">Tutup ✕</button></div></div>
+<div id="cakePopup" class="popup hidden"><div><div style="font-size:60px">🎂</div><h2>Happy Birthday!</h2><p>Adek yang paling spesial 🤍</p><br><button class="btn" onclick="document.getElementById('cakePopup').classList.add('hidden')">Tutup ✕</button></div></div>
 <button class="music" onclick="playMelody()">🎵</button>
-
 <script>
 let code=""; const CORRECT="010526";
-const msgs=["Kamu itu alasan abang senyum setiap hari 💖","Kaya bunga matahari, kamu selalu menghadap cahaya dan bikin semua orang di sekitarmu ikut terang 🌻","Kamu secantik bunga sakura — manis dan bikin bahagia kemanapun kamu pergi 🌸","Tawa adek itu suara favorit abang di seluruh dunia 🥰","Kamu bikin hari biasa aja jadi berasa perayaan ✨","Adek, kamu disayang lebih dari yang kamu tau, hari ini dan selamanya 💕"];
-const jarMsgs=["Semangat adek saat ngadepin masalah bikin abang kagum setiap hari.","Kehadiran adek aja udah cukup bikin ruangan jadi lebih hangat.","Adek punya cara bikin semua orang ngerasa dilihat dan disayang.","Kebaikan adek itu cahaya yang nggak pernah padam.","Hidup jauh lebih baik karena ada adek di dalamnya.","Makasih udah jadi adek paling luar biasa di dunia 💖"];
+const msgs=["Makasih yaa adek udah stay sama mas terus sampe sekarang 🤍","Mas senang banget bisa kenal adek dan jalin hubungan sama adek","Mas sayang banget sama adek 🤍","Kalo adek capek cerita aja ke mas, kalo adek sedih mas disini","Kalo adek seneng mas ikut seneng banget","Mas bakal selalu ada buat adek, pokoknya mas bakal selalu ada 🤍"];
+const jarMsgs=["Makasih udah sabar banget ngadepin mas yang kadang nyebelin.","Makasih udah sabar ngadepin mas yang kadang cuek.","Makasih udah sabar ngadepin mas yang kadang ga peka, tapi adek tetep stay.","Mas bersyukur banget bisa kenal adek.","Mas bakal usahain terus buat jadi yang terbaik buat adek.","Mas sayang banget sama adek 🤍"];
 function flowers(){for(let i=0;i<12;i++){let s=document.createElement('div');s.className='flower';s.innerHTML=['🌸','🌷','🌻','🌹','✨'][Math.floor(Math.random()*5)];s.style.left=Math.random()*100+'vw';s.style.top='-20px';s.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),10000);}}
 setInterval(flowers,3000);flowers();
 setTimeout(()=>{document.getElementById('loading').style.display='none';document.getElementById('lockPage').classList.remove('hidden');},2000);
