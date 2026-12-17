@@ -30,15 +30,14 @@ p{font-family:'Segoe UI',sans-serif;font-size:14px;line-height:1.7;opacity:.9}
 .gift{font-size:120px;cursor:pointer;animation:bounce 1s infinite}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .bouquet{position:relative;height:260px;text-align:center;margin-top:20px}
-.bouquet span{position:absolute;font-size:38px;cursor:pointer;transition:.3s}
-.bouquet span:active{transform:scale(1.4)}
+.bouquet span{position:absolute;font-size:38px;cursor:pointer}
 .msgBox{background:#f9ecef;color:#5a2a3a;border-radius:15px;padding:15px;margin:15px auto;max-width:360px;font-family:'Segoe UI',sans-serif;font-size:14px;line-height:1.6;min-height:60px}
 .letter{background:#fdf6ee;color:#4a2c2c;border-radius:10px;padding:25px;max-width:380px;margin:20px auto;text-align:left;line-height:1.8;font-size:14px;position:relative;z-index:5}
 .polaroid{background:#fff;color:#333;padding:10px 10px 35px;border-radius:3px;max-width:280px;margin:20px auto;transform:rotate(-2deg);box-shadow:0 10px 25px rgba(0,0,0,.4);position:relative;z-index:5}
-.polaroid img{width:100%;height:200px;object-fit:cover;border-radius:2px}
+.polaroid img{width:100%;height:200px;object-fit:cover}
 .polaroid p{font-family:Georgia,serif;font-style:italic;text-align:center;margin-top:8px}
 .timeline{max-width:360px;margin:0 auto;padding:10px 20px;border-left:2px solid rgba(255,255,255,.2);text-align:left}
-.timeline div{margin-bottom:25px;position:relative;padding-left:10px}
+.timeline div{margin-bottom:25px;padding-left:10px}
 .timeline b{color:#ff8fab}
 .song{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.08);padding:12px 15px;border-radius:12px;margin:8px auto;max-width:360px;cursor:pointer;text-align:left}
 .song.active{background:#ff8fab;color:#fff}
@@ -54,142 +53,119 @@ p{font-family:'Segoe UI',sans-serif;font-size:14px;line-height:1.7;opacity:.9}
 <div id="loading"><div class="f">🌸</div><p style="margin-top:15px">Menyiapkan sesuatu yang spesial buat kamu...</p></div>
 
 <div id="lockPage" class="center hidden">
-  <div style="font-size:40px">🌸</div>
-  <div class="card">
-    <div class="small">Untuk Kamu, Adekku</div>
-    <h2 style="font-size:32px;margin-top:10px">For You, Adek</h2>
-    <p>Masukin kode rahasianya yaa</p>
-    <div class="dots" id="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-    <div class="keys" id="keys"></div>
-    <p style="font-size:11px;margin-top:15px">Hint: 123456 💖</p>
-  </div>
+<div style="font-size:40px">🌸</div>
+<div class="card">
+<div class="small">Untuk Kamu, Adekku</div>
+<h2 style="font-size:32px;margin-top:10px">For You, Adek</h2>
+<p>Masukin kode rahasianya yaa</p>
+<div class="dots" id="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="keys" id="keys"></div>
+<p style="font-size:11px;margin-top:15px">Hint: tanggal jadian kita 💖</p>
+</div>
 </div>
 
 <div id="giftPage" class="hidden">
-  <p>✨ Ketuk kotak kadonya untuk membuka 🎁</p>
-  <div class="gift" onclick="openGift()">🎁</div>
-  <p>Buat Adek, dengan sayang 💖</p>
+<p>✨ Ketuk kotak kadonya untuk membuka 🎁</p>
+<div class="gift" onclick="openGift()">🎁</div>
+<p>Buat Adek, dengan sayang 💖</p>
 </div>
 <div id="opening" class="center hidden"><div style="font-size:80px">🎁</div><p>✨ Lagi ngebuka kadonya... ✨</p></div>
 
 <div id="main" class="hidden">
-  <div class="center">
-    <p class="small">🌸 Hari Spesial Kamu 🌸</p>
-    <h1>Happy<br><i>Birthday</i><br>Adek</h1>
-    <p style="margin-top:15px;letter-spacing:2px">✦ HARI PALING SPESIAL ✦</p>
-    <p style="margin-top:20px">Scroll ke bawah yaa 👇</p>
-  </div>
+<div class="center">
+<p class="small">🌸 Hari Spesial Kamu 🌸</p>
+<h1>Happy<br><i>Birthday</i><br>Adek</h1>
+<p style="margin-top:15px;letter-spacing:2px">✦ HARI PALING SPESIAL ✦</p>
+<p style="margin-top:20px">Scroll ke bawah yaa 👇</p>
+</div>
 
-  <div class="center">
-    <p class="small">— Hadiah Pertamaku —</p>
-    <h2>Sebuket Bunga Digital</h2>
-    <p>Setiap bunga nyimpen pesan kecil buat kamu</p>
-    <div class="bouquet">
-      <span style="left:20%;top:0" onclick="showMsg(0)">🌸</span>
-      <span style="left:65%;top:10px" onclick="showMsg(1)">🌷</span>
-      <span style="left:10%;top:80px" onclick="showMsg(2)">🌻</span>
-      <span style="left:45%;top:60px" onclick="showMsg(3)">🌹</span>
-      <span style="left:75%;top:90px" onclick="showMsg(4)">🌺</span>
-      <span style="left:35%;top:130px" onclick="showMsg(5)">💐</span>
-      <div style="font-size:60px;position:absolute;left:50%;bottom:0;transform:translateX(-50%)">🪴</div>
-    </div>
-    <div class="msgBox" id="flowerMsg">Sentuh tiap bunga untuk liat pesannya 🌸</div>
-  </div>
+<div class="center">
+<p class="small">— Hadiah Pertamaku —</p>
+<h2>Sebuket Bunga Digital</h2>
+<p>Setiap bunga nyimpen pesan kecil buat kamu</p>
+<div class="bouquet">
+<span style="left:20%;top:0" onclick="showMsg(0)">🌸</span>
+<span style="left:65%;top:10px" onclick="showMsg(1)">🌷</span>
+<span style="left:10%;top:80px" onclick="showMsg(2)">🌻</span>
+<span style="left:45%;top:60px" onclick="showMsg(3)">🌹</span>
+<span style="left:75%;top:90px" onclick="showMsg(4)">🌺</span>
+<span style="left:35%;top:130px" onclick="showMsg(5)">💐</span>
+<div style="font-size:60px;position:absolute;left:50%;bottom:0;transform:translateX(-50%)">🪴</div>
+</div>
+<div class="msgBox" id="flowerMsg">Sentuh tiap bunga untuk liat pesannya 🌸</div>
+</div>
 
-  <div class="center">
-    <p class="small">— Dari Hatiku —</p>
-    <h2>Surat Buat Kamu</h2>
-    <div class="letter">
-      <b>Hai adekku tersayang 💖</b><br><br>
-      Hari ini hari spesial banget! Semoga adek sehat selalu, makin cantik, makin pinter, dan semua doanya dikabulin 🙏<br><br>
-      Jangan ngerasa sendiri ya, abang selalu ada buat adek ❤️<br><br>
-      Makasih udah jadi adek yang paling baik, paling ceria, paling bikin abang bangga. Tawa adek itu lagu paling indah yang pernah abang denger. Cara adek liat dunia, dengan tulus dan baik hati, bikin abang pengen jadi orang yang lebih baik setiap hari.<br><br>
-      Di ulang tahun adek ini, abang doain semua mimpi adek tercapai, semua doa adek dijawab, dan bahagianya dilipat gandakan sepuluh kali lipat. Adek pantas dapet semua hal indah di dunia ini.<br><br>
-      <i>P.S — Abang bakal selalu ada buat adek, hari ini, besok, dan selamanya 💖</i><br><br>
-      <div style="text-align:right"><i>Dengan semua sayangku,</i><br><b>Abang</b> 💖</div>
-    </div>
-  </div>
+<div class="center">
+<p class="small">— Dari Hatiku —</p>
+<h2>Surat Buat Kamu</h2>
+<div class="letter">
+<b>Hai adekku tersayang 💖</b><br><br>
+Hari ini hari spesial banget! Semoga adek sehat selalu, makin cantik, makin pinter, dan semua doanya dikabulin 🙏<br><br>
+Jangan ngerasa sendiri ya, abang selalu ada buat adek ❤️<br><br>
+Makasih udah jadi adek yang paling baik, paling ceria, paling bikin abang bangga. Tawa adek itu lagu paling indah yang pernah abang denger. Cara adek liat dunia, dengan tulus dan baik hati, bikin abang pengen jadi orang yang lebih baik setiap hari.<br><br>
+Di ulang tahun adek ini, abang doain semua mimpi adek tercapai, semua doa adek dijawab, dan bahagianya dilipat gandakan sepuluh kali lipat. Adek pantas dapet semua hal indah di dunia ini.<br><br>
+<i>P.S — Abang bakal selalu ada buat adek, hari ini, besok, dan selamanya 💖</i><br><br>
+<div style="text-align:right"><i>Dengan semua sayangku,</i><br><b>Abang</b> 💖</div>
+</div>
+</div>
 
-  <div class="center">
-    <p class="small">— Kumpulan Kenangan —</p>
-    <h2>Foto Kenangan Kita</h2>
-    <p>Setiap foto nyimpen cerita yang indah</p>
-    <div class="polaroid"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600"><p>Sunset pertama kita bareng</p></div>
-    <div class="polaroid" style="transform:rotate(2deg)"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"><p>Cafe favorit kita di sudut kota</p></div>
-    <div class="polaroid"><img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=600"><p>Pertama kali ke pantai, cuma kita berdua</p></div>
-    <p style="font-size:12px">* Nanti foto ini bisa diganti foto kalian yaa *</p>
-  </div>
+<div class="center">
+<p class="small">— Kumpulan Kenangan —</p>
+<h2>Foto Kenangan Kita</h2>
+<p>Setiap foto nyimpen cerita yang indah</p>
+<div class="polaroid"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600"><p>Sunset pertama kita bareng</p></div>
+<div class="polaroid" style="transform:rotate(2deg)"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"><p>Cafe favorit kita di sudut kota</p></div>
+<div class="polaroid"><img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=600"><p>Pertama kali ke pantai, cuma kita berdua</p></div>
+</div>
 
-  <div class="center">
-    <p class="small">— Perjalanan Kita —</p>
-    <h2>Kenangan Yang Kita Tulis Bareng</h2>
-    <div class="timeline">
-      <div><p class="small">Awal Mula</p><b>Pertama Kali Kita Ketemu</b><p>Hari dimana dunia rasanya muter sedikit lebih cepet dan semuanya terasa beda dari sebelumnya</p></div>
-      <div><p class="small">Momen Ajaib</p><b>Obrolan Pertama Kita</b><p>Kata-kata pertama, tawa pertama — awal dari ribuan cerita yang bakal kita tulis bareng</p></div>
-      <div><p class="small">Kenangan Indah</p><b>Jalan Pertama Kita</b><p>Petualangan kecil yang rasanya kayak pergi ke tempat paling indah di bumi, cuma karena kamu ada di sana</p></div>
-      <div><p class="small">Hari Ini</p><b>Ulang Tahun Adek Yang Spesial</b><p>Ngrayain kamu, perjalanan kamu, dan semua kebahagiaan yang udah kamu bawa ke hidup abang</p></div>
-    </div>
-  </div>
+<div class="center">
+<p class="small">— Perjalanan Kita —</p>
+<h2>Kenangan Yang Kita Tulis Bareng</h2>
+<div class="timeline">
+<div><p class="small">Awal Mula</p><b>Pertama Kali Kita Ketemu</b><p>Hari dimana dunia rasanya muter sedikit lebih cepet dan semuanya terasa beda dari sebelumnya</p></div>
+<div><p class="small">Momen Ajaib</p><b>Obrolan Pertama Kita</b><p>Kata-kata pertama, tawa pertama — awal dari ribuan cerita yang bakal kita tulis bareng</p></div>
+<div><p class="small">Kenangan Indah</p><b>Jalan Pertama Kita</b><p>Petualangan kecil yang rasanya kayak pergi ke tempat paling indah di bumi, cuma karena kamu ada di sana</p></div>
+<div><p class="small">Hari Ini</p><b>Ulang Tahun Adek Yang Spesial</b><p>Ngrayain kamu, perjalanan kamu, dan semua kebahagiaan yang udah kamu bawa ke hidup abang</p></div>
+</div>
+</div>
 
-  <div class="center">
-    <p class="small">— Lagu Kita —</p>
-    <h2>Playlist Spesial</h2>
-    <p>Lagu yang selalu ngingetin abang sama adek</p>
-    <div class="song active" onclick="playSong(0)"><span><b>Shape Of My Heart</b><br><small>Backstreet Boys</small></span><span>🎵</span></div>
-    <div class="song" onclick="playSong(1)"><span><b>Angel Baby</b><br><small>Troye Sivan</small></span><span>🎵</span></div>
-    <div class="song" onclick="playSong(2)"><span><b>My Love</b><br><small>Westlife</small></span><span>🎵</span></div>
-    <button class="btn" onclick="playMelody()">▶️ Putar Musik Happy Birthday</button>
-  </div>
+<div class="center">
+<p class="small">— Lagu Kita —</p>
+<h2>Playlist Spesial</h2>
+<p>Lagu yang selalu ngingetin abang sama adek</p>
+<div class="song active" onclick="playSong(0)"><span><b>Shape Of My Heart</b><br><small>Backstreet Boys</small></span><span>🎵</span></div>
+<div class="song" onclick="playSong(1)"><span><b>Angel Baby</b><br><small>Troye Sivan</small></span><span>🎵</span></div>
+<div class="song" onclick="playSong(2)"><span><b>My Love</b><br><small>Westlife</small></span><span>🎵</span></div>
+<button class="btn" onclick="playMelody()">▶️ Putar Musik Happy Birthday</button>
+</div>
 
-  <div class="center">
-    <p class="small">— Dari Hatiku Untukmu —</p>
-    <h2>Alasan Abang Bersyukur Kenal Adek</h2>
-    <p>Kocok toplesnya dan ambil satu catatan 🫙</p>
-    <div class="jar" onclick="shakeJar()">🫙</div>
-    <button class="btn" onclick="shakeJar()">🫙 Kocok Toplesnya</button>
-    <div class="msgBox" id="jarMsg">Klik toplesnya untuk dapet pesan 💌</div>
-  </div>
+<div class="center">
+<p class="small">— Dari Hatiku Untukmu —</p>
+<h2>Alasan Abang Bersyukur Kenal Adek</h2>
+<p>Kocok toplesnya dan ambil satu catatan 🫙</p>
+<div class="jar" onclick="shakeJar()">🫙</div>
+<button class="btn" onclick="shakeJar()">🫙 Kocok Toplesnya</button>
+<div class="msgBox" id="jarMsg">Klik toplesnya untuk dapet pesan 💌</div>
+</div>
 
-  <div class="center" style="padding-bottom:100px">
-    <p class="small">🌸 Dengan sepenuh hatiku 🌸</p>
-    <h1>Semoga hidupmu<br><i>selalu dipenuhi</i><br>bunga-bunga</h1>
-    <p style="margin-top:20px">Happy birthday, Adek. Semoga hari-hari adek selalu dipenuhi cinta, kebahagiaan, dan semua hal indah yang adek pantas dapetin. Abang bersyukur setiap hari bisa kenal adek.</p>
-    <p style="margin-top:15px">— Dengan cinta yang nggak pernah habis 💖 —</p>
-    <button class="btn" onclick="showCake()">🎂 Lihat Kejutan Terakhir</button>
-  </div>
+<div class="center" style="padding-bottom:100px">
+<p class="small">🌸 Dengan sepenuh hatiku 🌸</p>
+<h1>Semoga hidupmu<br><i>selalu dipenuhi</i><br>bunga-bunga</h1>
+<p style="margin-top:20px">Happy birthday, Adek. Semoga hari-hari adek selalu dipenuhi cinta, kebahagiaan, dan semua hal indah yang adek pantas dapetin. Abang bersyukur setiap hari bisa kenal adek.</p>
+<p style="margin-top:15px">— Dengan cinta yang nggak pernah habis 💖 —</p>
+<button class="btn" onclick="showCake()">🎂 Lihat Kejutan Terakhir</button>
+</div>
 </div>
 
 <div id="cakePopup" class="popup hidden"><div><div style="font-size:60px">🎂</div><h2>Happy Birthday!</h2><p>Adek yang paling spesial 🌸</p><br><button class="btn" onclick="document.getElementById('cakePopup').classList.add('hidden')">Tutup ✕</button></div></div>
 <button class="music" onclick="playMelody()">🎵</button>
 
 <script>
-let code=""; const CORRECT="123456";
-const msgs=[
-"Kamu itu alasan abang senyum setiap hari 💖",
-"Kaya bunga matahari, kamu selalu menghadap cahaya dan bikin semua orang di sekitarmu ikut terang 🌻",
-"Kamu secantik bunga sakura — manis dan bikin bahagia kemanapun kamu pergi 🌸",
-"Tawa adek itu suara favorit abang di seluruh dunia 🥰",
-"Kamu bikin hari biasa aja jadi berasa perayaan ✨",
-"Adek, kamu disayang lebih dari yang kamu tau, hari ini dan selamanya 💕"
-];
-const jarMsgs=[
-"Semangat adek saat ngadepin masalah bikin abang kagum setiap hari.",
-"Kehadiran adek aja udah cukup bikin ruangan jadi lebih hangat.",
-"Adek punya cara bikin semua orang ngerasa dilihat dan disayang.",
-"Kebaikan adek itu cahaya yang nggak pernah padam.",
-"Hidup jauh lebih baik karena ada adek di dalamnya.",
-"Makasih udah jadi adek paling luar biasa di dunia 💖"
-];
-function flowers(){
-  for(let i=0;i<12;i++){
-    let s=document.createElement('div'); s.className='flower';
-    s.innerHTML=['🌸','🌷','🌻','🌹','✨'][Math.floor(Math.random()*5)];
-    s.style.left=Math.random()*100+'vw'; s.style.top='-20px';
-    s.style.animationDuration=(5+Math.random()*5)+'s';
-    document.body.appendChild(s); setTimeout(()=>s.remove(),10000);
-  }
-}
-setInterval(flowers,3000); flowers();
+let code=""; const CORRECT="010526";
+const msgs=["Kamu itu alasan abang senyum setiap hari 💖","Kaya bunga matahari, kamu selalu menghadap cahaya dan bikin semua orang di sekitarmu ikut terang 🌻","Kamu secantik bunga sakura — manis dan bikin bahagia kemanapun kamu pergi 🌸","Tawa adek itu suara favorit abang di seluruh dunia 🥰","Kamu bikin hari biasa aja jadi berasa perayaan ✨","Adek, kamu disayang lebih dari yang kamu tau, hari ini dan selamanya 💕"];
+const jarMsgs=["Semangat adek saat ngadepin masalah bikin abang kagum setiap hari.","Kehadiran adek aja udah cukup bikin ruangan jadi lebih hangat.","Adek punya cara bikin semua orang ngerasa dilihat dan disayang.","Kebaikan adek itu cahaya yang nggak pernah padam.","Hidup jauh lebih baik karena ada adek di dalamnya.","Makasih udah jadi adek paling luar biasa di dunia 💖"];
+function flowers(){for(let i=0;i<12;i++){let s=document.createElement('div');s.className='flower';s.innerHTML=['🌸','🌷','🌻','🌹','✨'][Math.floor(Math.random()*5)];s.style.left=Math.random()*100+'vw';s.style.top='-20px';s.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),10000);}}
+setInterval(flowers,3000);flowers();
 setTimeout(()=>{document.getElementById('loading').style.display='none';document.getElementById('lockPage').classList.remove('hidden');},2000);
 let keys=document.getElementById('keys');
 for(let i=1;i<=9;i++){let b=document.createElement('button');b.className='key';b.innerText=i;b.onclick=()=>press(i);keys.appendChild(b);}
@@ -198,31 +174,14 @@ let zero=document.createElement('button');zero.className='key';zero.innerText='0
 let ok=document.createElement('button');ok.className='key';ok.innerText='➤';ok.onclick=checkCode;keys.appendChild(ok);
 function press(n){if(code.length<6){code+=n;updateDots();if(code.length==6)checkCode();}}
 function updateDots(){document.querySelectorAll('.dot').forEach((d,i)=>{d.classList.toggle('on',i<code.length)})}
-function checkCode(){
-  if(code===CORRECT){
-    document.getElementById('lockPage').classList.add('hidden');
-    document.getElementById('giftPage').classList.remove('hidden');
-  }else if(code.length==6){alert('Kode salah, coba lagi yaa 💖 Hint: 123456');code="";updateDots();}
-}
-function openGift(){
-  document.getElementById('giftPage').classList.add('hidden');
-  document.getElementById('opening').classList.remove('hidden');
-  setTimeout(()=>{document.getElementById('opening').classList.add('hidden');document.getElementById('main').classList.remove('hidden');playMelody();window.scrollTo(0,0);},1500);
-}
+function checkCode(){if(code===CORRECT){document.getElementById('lockPage').classList.add('hidden');document.getElementById('giftPage').classList.remove('hidden');}else if(code.length==6){alert('Kode salah, coba lagi yaa 💖');code="";updateDots();}}
+function openGift(){document.getElementById('giftPage').classList.add('hidden');document.getElementById('opening').classList.remove('hidden');setTimeout(()=>{document.getElementById('opening').classList.add('hidden');document.getElementById('main').classList.remove('hidden');playMelody();window.scrollTo(0,0);},1500);}
 function showMsg(i){document.getElementById('flowerMsg').innerText=msgs[i];}
 function shakeJar(){document.getElementById('jarMsg').innerText=jarMsgs[Math.floor(Math.random()*jarMsgs.length)];}
 function showCake(){document.getElementById('cakePopup').classList.remove('hidden');}
 function playSong(i){document.querySelectorAll('.song').forEach((s,idx)=>s.classList.toggle('active',idx==i));playMelody();}
 let ctx=null;
-function playMelody(){
-  try{
-    if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)(); ctx.resume();
-    let n=[261.63,261.63,293.66,261.63,349.23,329.63,261.63,261.63,293.66,261.63,392,349.23,261.63,261.63,523.25,440,349.23,329.63,293.66,466.16,466.16,440,349.23,392,349.23];
-    let d=[.75,.25,1,1,1,2,.75,.25,1,1,1,2,.75,.25,1,1,1,1,1,.75,.25,1,1,1,2];
-    let t=ctx.currentTime+.1;
-    for(let i=0;i<n.length;i++){let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=n[i];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d[i]);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d[i]+.05);t+=d[i]*.55;}
-  }catch(e){}
-}
+function playMelody(){try{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();let n=[261.63,261.63,293.66,261.63,349.23,329.63,261.63,261.63,293.66,261.63,392,349.23,261.63,261.63,523.25,440,349.23,329.63,293.66,466.16,466.16,440,349.23,392,349.23];let d=[.75,.25,1,1,1,2,.75,.25,1,1,1,2,.75,.25,1,1,1,1,1,.75,.25,1,1,1,2];let t=ctx.currentTime+.1;for(let i=0;i<n.length;i++){let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=n[i];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d[i]);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d[i]+.05);t+=d[i]*.55;}}catch(e){}}
 </script>
 </body>
 </html>
